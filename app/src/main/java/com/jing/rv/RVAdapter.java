@@ -12,7 +12,7 @@ import com.jing.rv.R;
 import com.jing.rv.RVHolder;
 
 public class RVAdapter  extends RecyclerView.Adapter<RVHolder> {
-    private List<Country> countries;
+    private final List<Country> countries;
 
     public RVAdapter(List<Country> countries) {
         this.countries = countries;
