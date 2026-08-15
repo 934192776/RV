@@ -8,9 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
-import com.jing.rv.R;
-import com.jing.rv.RVHolder;
-
 public class RVAdapter  extends RecyclerView.Adapter<RVHolder> {
     private final List<Country> countries;
 
@@ -21,8 +18,8 @@ public class RVAdapter  extends RecyclerView.Adapter<RVHolder> {
     @NonNull
     @Override
     public RVHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
-        View view = inflater.inflate(R.layout.rv_item,parent,false);
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.rv_c_item, parent, false);
         return new RVHolder(view);
     }
 

@@ -21,6 +21,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 添加 DetailActivity -->
+        <activity
+            android:name=".DetailActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

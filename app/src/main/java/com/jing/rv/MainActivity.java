@@ -1,3 +1,4 @@
+
 package com.jing.rv;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -14,19 +15,25 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         RecyclerView recyclerView = findViewById(R.id.rv_main);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        System.out.println("RecyclerView: " + recyclerView);  // 打印日志
 
-        // 创建国家数据列表
-        List<Country> countries = new ArrayList<>();
-        countries.add(new Country("Washington, D.C.", "United States", "335 Million"));
-        countries.add(new Country("Ottawa", "Canada", "40 Million"));
-        countries.add(new Country("London", "United Kingdom", "67 Million"));
-        countries.add(new Country("Berlin", "Germany", "84 Million"));
-        countries.add(new Country("Paris", "France", "68 Million"));
-        countries.add(new Country("Rome", "Italy", "59 Million"));
-        countries.add(new Country("Madrid", "Spain", "48 Million"));
+        if (recyclerView != null) {
+            recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        RVAdapter adapter = new RVAdapter(countries);
-        recyclerView.setAdapter(adapter);
+            // 创建国家数据列表
+            List<Country> countries = new ArrayList<>();
+            countries.add(new Country("Washington, D.C.", "United States", "335 Million"));
+            countries.add(new Country("Ottawa", "Canada", "40 Million"));
+            countries.add(new Country("London", "United Kingdom", "67 Million"));
+            countries.add(new Country("Berlin", "Germany", "84 Million"));
+            countries.add(new Country("Paris", "France", "68 Million"));
+            countries.add(new Country("Rome", "Italy", "59 Million"));
+            countries.add(new Country("Madrid", "Spain", "48 Million"));
+
+            RVAdapter adapter = new RVAdapter(countries);
+            recyclerView.setAdapter(adapter);
+        } else {
+            System.out.println("RecyclerView 是 null！请检查 activity_main.xml");
+        }
     }
 }
